@@ -3,6 +3,16 @@
 > 记录实操层 bug、漏字段、命名混淆、工具坑。< 200 行，超则季度归档至 `archive/`。
 > 格式：时间倒序追加（最新在上）。战略级失败（方向选错）不在此文，归 `failures.md`。
 
+## 2026-08-24 Xcode batch 编译：只完整报 primary-file 的错误
+
+**现象**：手写 `.xcodeproj` 修编译错，`xcodebuild -target -sdk iphoneos` 首轮只报 `DetailView.swift:74` 一处 `Image? ?? Color` 类型错误（`??` 两侧类型不统一）。修完再 build，又报 `Components.swift:15` —— 完全相同的错误模式，第一轮却没一起报。差点以为只有一处，clean build 才暴露。
+
+**根因**：Swift batch 编译（`-incremental -enable-batch-mode` + `-primary-file`）只对 primary file 做完整 type-check 并报错；同批次非 primary 文件的类型错误会被压制，等它自己轮上 primary 时才暴露。错误列表 ≠ 全部错误。
+
+**修复**：把两处 `?? Color(...)` 一起改成 `Group { if let ... } else { Color(...) }` 健壮模式（`Components.swift:15`、`DetailView.swift:74`）。
+
+**触发规则**：① 出现"同模式只报一处"的信号，立即怀疑 batch 报错不完整，clean build（`rm -rf build`）后再确认；② 多个文件共用同一可疑写法时，修完一处不要停，主动把同模式文件一并按 primary 验证。
+
 ## 2026-08-23 Swift 分组引擎：两处"边界值桥接"陷阱
 
 ### ① 单元素 hash bucket 被 guard count > 1 丢弃 → 独立照片全丢
