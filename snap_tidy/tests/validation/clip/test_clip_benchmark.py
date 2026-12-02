@@ -196,7 +196,7 @@ def main():
 - **Conclusion**: {'CLIP embeddings suitable for V1 clustering.' if sep_ratio<1.0 else 'Need alternative approach.'} On MPS GPU, single-image embed at {mean_t:.0f}ms enables ~{int(3600*60/mean_t):.0f} images/min real-time.
 """
 
-    readme_path = Path('/Users/gillian/Desktop/SnapTidy/snap_tidy/tests/validation/README.md')
+    readme_path = (Path(__file__).resolve().parent.parent / "README.md")
     readme_path.parent.mkdir(parents=True, exist_ok=True)
     if readme_path.exists():
         content = readme_path.read_text()

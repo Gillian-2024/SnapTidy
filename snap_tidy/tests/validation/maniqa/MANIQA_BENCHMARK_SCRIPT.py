@@ -621,7 +621,7 @@ def verdict(report):
 
 def append_readme(report, verdict_text):
     """Append/update the parent README with validation report section."""
-    readme_path = Path("/Users/gillian/Desktop/SnapTidy/snap_tidy/tests/validation/README.md")
+    readme_path = (Path(__file__).resolve().parent.parent / "README.md")
 
     lines = []
     if readme_path.exists():

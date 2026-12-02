@@ -16,7 +16,7 @@ from datetime import datetime
 SCRIPT_DIR = Path(__file__).resolve().parent
 TEST_IMAGES = SCRIPT_DIR / "test_images_simple"
 RESULTS_FILE = SCRIPT_DIR / "maniqa_results.txt"
-TEST_README = Path("/Users/gillian/Desktop/SnapTidy/snap_tidy/tests/validation/README.md")
+TEST_README = (Path(__file__).resolve().parent.parent / "README.md")
 
 # Ensure directories
 os.makedirs(TEST_IMAGES, exist_ok=True)

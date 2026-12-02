@@ -12,7 +12,7 @@ from datetime import datetime
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 IMG_DIR = SCRIPT_DIR / "test_hdbscan_images"
-README = Path("/Users/gillian/Desktop/SnapTidy/snap_tidy/tests/validation/README.md")
+README = (Path(__file__).resolve().parent.parent / "README.md")
 IMG_DIR.mkdir(exist_ok=True)
 
 print("=" * 70)

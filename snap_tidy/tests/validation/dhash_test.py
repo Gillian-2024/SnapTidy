@@ -237,7 +237,7 @@ def main():
 - **Recommendation**: Use dHash as primary filter (catches minor transforms fast). Add SimHash for additional tolerance. Dedup decision: union (either says dup → flag). Consider MinHash/SimHash for larger-scale dedup (N-to-N comparison with locality).
 """
 
-    readme_path = Path('/Users/gillian/Desktop/SnapTidy/snap_tidy/tests/validation/README.md')
+    readme_path = (Path(__file__).resolve().parent / "README.md")
     content = readme_path.read_text() if readme_path.exists() else "# SnapTidy — AI Analysis Model Validation Reports\n\n"
     if 'dHash + SimHash Validation Report' not in content:
         content += report
