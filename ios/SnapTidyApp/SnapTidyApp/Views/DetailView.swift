@@ -31,14 +31,24 @@ struct DetailView: View {
     }
 
     private func topBar(_ group: PhotoGroup) -> some View {
-        HStack {
+        HStack(spacing: 12) {
+            Button {
+                viewModel.backToHome()
+            } label: {
+                Label("首页", systemImage: "house")
+                    .font(.caption)
+            }
+            .foregroundStyle(.secondary)
+
             Text("\(selection + 1) / \(group.photos.count)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()
             Button("✕") { dismiss() }
                 .font(.headline)
-                .padding(8)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 4)
+                .background(Color.secondary.opacity(0.15), in: Capsule())
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)

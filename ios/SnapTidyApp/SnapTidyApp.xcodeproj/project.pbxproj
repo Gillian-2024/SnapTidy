@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6D36FDB2303BEFF100F15809 /* SnapTidyCore in Frameworks */ = {isa = PBXBuildFile; productRef = E00000000000000000000001 /* SnapTidyCore */; };
 		B00000000000000000000001 /* SnapTidyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* SnapTidyApp.swift */; };
 		B00000000000000000000002 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* AppViewModel.swift */; };
 		B00000000000000000000003 /* PhotoLibraryServicing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* PhotoLibraryServicing.swift */; };
@@ -42,6 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6D36FDB2303BEFF100F15809 /* SnapTidyCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -139,7 +141,7 @@
 			);
 			mainGroup = G00000000000000000000001;
 			packageReferences = (
-				D00000000000000000000001 /* XCLocalSwiftPackageReference "SnapTidyCore" */,
+				D00000000000000000000001 /* XCLocalSwiftPackageReference "../SnapTidyCore" */,
 			);
 			productRefGroup = G00000000000000000000004 /* Products */;
 			projectDirPath = "";
@@ -328,10 +330,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.gillian.SnapTidy;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INCLUDE_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/../SnapTidyCore/build/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
-				);
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(PROJECT_DIR)/../SnapTidyCore/build/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -363,10 +362,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.gillian.SnapTidy;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INCLUDE_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/../SnapTidyCore/build/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
-				);
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(PROJECT_DIR)/../SnapTidyCore/build/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -397,7 +393,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		D00000000000000000000001 /* XCLocalSwiftPackageReference "SnapTidyCore" */ = {
+		D00000000000000000000001 /* XCLocalSwiftPackageReference "../SnapTidyCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SnapTidyCore;
 		};

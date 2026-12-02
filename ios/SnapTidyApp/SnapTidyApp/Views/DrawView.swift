@@ -9,6 +9,22 @@ struct DrawView: View {
         ScrollView {
             if let group = viewModel.currentGroup {
                 VStack(spacing: 16) {
+                    HStack {
+                        Button {
+                            viewModel.backToHome()
+                        } label: {
+                            Label("首页", systemImage: "house")
+                                .font(.caption)
+                        }
+                        .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("\(viewModel.currentIndex + 1) / \(viewModel.groups.count)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+
                     VStack(spacing: 4) {
                         Text("✨ DING!")
                             .font(.system(size: 28, weight: .black))
